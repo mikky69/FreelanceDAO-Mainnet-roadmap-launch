@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreeLanceDAO - CTO Presentation 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .presentation-container {
+            width: 100%;
+            max-width: 1200px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            padding: 60px;
+            min-height: 700px;
+            animation: fadeIn 0.5s;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .slide-header {
+            margin-bottom: 40px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+        }
+
+        .slide-title {
+            font-size: 2.5em;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .slide-subtitle {
+            font-size: 1.2em;
+            color: #718096;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: #f7fafc;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .card {
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+        }
+
+        .card h3 {
+            font-size: 1.3em;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        .highlight-box {
+            padding: 24px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .highlight-box h3 {
+            font-size: 1.5em;
+            margin-bottom: 12px;
+        }
+
+        .bg-blue { background: #ebf8ff; border-left: 4px solid #3182ce; }
+        .bg-purple { background: #faf5ff; border-left: 4px solid #805ad5; }
+        .bg-green { background: #f0fff4; border-left: 4px solid #38a169; }
+        .bg-yellow { background: #fffff0; border-left: 4px solid #d69e2e; }
+        .bg-red { background: #fff5f5; border-left: 4px solid #e53e3e; }
+        .bg-gradient { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+
+        .title-slide {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 700px;
+        }
+
+        .title-slide h1 {
+            font-size: 4em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .title-slide h2 {
+            font-size: 2em;
+            color: #4a5568;
+            margin-bottom: 10px;
+        }
+
+        .title-slide p {
+            font-size: 1.3em;
+            color: #718096;
+            margin: 10px 0;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        ul li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.5em;
+        }
+
+        .feature-grid .card {
+            background: #f7fafc;
+        }
+
+        .tech-spec {
+            font-family: 'Courier New', monospace;
+            background: #f7fafc;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            margin-top: 12px;
+        }
+
+        .timeline-item {
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+
+        .timeline-item h4 {
+            font-size: 1.2em;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .badge {
+            font-size: 0.7em;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: normal;
+        }
+
+        .metric-card {
+            text-align: center;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .metric-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .metric-label {
+            color: #718096;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px;
+                min-height: 600px;
+            }
+
+            .grid-2, .grid-3, .grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .slide-title {
+                font-size: 1.8em;
+            }
+
+            .title-slide h1 {
+                font-size: 2.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div class="title-slide">
+                <h1>FreeLanceDAO</h1>
+                <h2>2026 Technical Roadmap & Product Vision</h2>
+                <p>Chief Technology Officer Report</p>
+                <p style="margin-top: 40px; color: #a0aec0;">freelancedao.xyz</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Current State -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Current State: Testnet Achievement</h2>
+                <p class="slide-subtitle">Q4 2025 Milestone Completed</p>
+            </div>
+
+            <div class="highlight-box bg-green">
+                <h3>🚀 Testnet Live on Hedera</h3>
+                <p>FreeLanceDAO.xyz is fully operational on Hedera testnet with core infrastructure validated</p>
+            </div>
+
+            <div class="grid-2 feature-grid">
+                <div class="card">
+                    <h3>🔒 Smart Escrow System</h3>
+                    <p>Trustless payment holding using Hedera Smart Contract Service (HSCS) with milestone-based releases</p>
+                </div>
+                
+                <div class="card">
+                    <h3>👥 DAO Governance</h3>
+                    <p>On-chain proposal system and voting mechanism via Hedera Consensus Service (HCS)</p>
+                </div>
+                
+                <div class="card">
+                    <h3>💰 HBAR Staking</h3>
+                    <p>Native staking rewards for platform participants using Hedera Token Service (HTS)</p>
+                </div>
+                
+                <div class="card">
+                    <h3>⚖️ Dispute Resolution</h3>
+                    <p>Multi-signature arbitration with time-locked resolution mechanisms</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Technical Architecture -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Technical Architecture: Hedera Implementation</h2>
+                <p class="slide-subtitle">Current Blockchain Infrastructure</p>
+            </div>
+
+            <div class="highlight-box bg-gradient">
+                <h3>Why Hedera Hashgraph?</h3>
+                <div class="grid-3" style="margin-top: 20px;">
+                    <div style="background: rgba(255,255,255,0.9); padding: 16px; border-radius: 8px; color: #2d3748;">
+                        <div style="font-weight: bold; color: #805ad5; margin-bottom: 8px;">Low Fees</div>
+                        <div style="font-size: 0.9em;">$0.0001 per transaction - economically viable for micro-payments</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.9); padding: 16px; border-radius: 8px; color: #2d3748;">
+                        <div style="font-weight: bold; color: #3182ce; margin-bottom: 8px;">High Throughput</div>
+                        <div style="font-size: 0.9em;">10,000+ TPS with 3-5 second finality</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.9); padding: 16px; border-radius: 8px; color: #2d3748;">
+                        <div style="font-weight: bold; color: #38a169; margin-bottom: 8px;">Carbon Negative</div>
+                        <div style="font-size: 0.9em;">Energy efficient consensus mechanism</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 24px;">
+                <div class="highlight-box bg-purple">
+                    <h3>Smart Contract Layer (HSCS)</h3>
+                    <p>EVM-compatible contracts handling escrow logic, milestone validation, and automated fund releases</p>
+                    <div class="tech-spec">Contract: 0x... | Network: Hedera Testnet</div>
+                </div>
+
+                <div class="highlight-box bg-blue">
+                    <h3>Token Service (HTS)</h3>
+                    <p>Native HBAR integration for payments, gas fees, and staking rewards distribution</p>
+                    <div class="tech-spec">Token ID: 0.0.xxxxx | Type: Fungible</div>
+                </div>
+
+                <div class="highlight-box bg-green">
+                    <h3>Consensus Service (HCS)</h3>
+                    <p>Immutable audit trail for proposals, votes, and dispute resolutions</p>
+                    <div class="tech-spec">Topic ID: 0.0.yyyyy | Submissions: Timestamped</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Payment Expansion -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">2026 Payment Infrastructure Expansion</h2>
+                <p class="slide-subtitle">Multi-Chain & Fiat Integration Strategy</p>
+            </div>
+
+            <div class="highlight-box bg-yellow">
+                <h3>Two-Pronged Approach</h3>
+                <p>Expanding payment rails to increase accessibility and reduce friction for global freelancers</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card" style="border-color: #3182ce;">
+                    <h3 style="color: #3182ce;">💳 Fiat Payment Integration</h3>
+                    
+                    <div style="margin: 20px 0;">
+                        <div style="font-weight: bold; margin-bottom: 8px;">Card Payments (Stripe/Paystack)</div>
+                        <p style="font-size: 0.9em;">Visa, Mastercard, Amex integration via payment gateway APIs</p>
+                    </div>
+
+                    <div style="background: #ebf8ff; padding: 16px; border-radius: 8px; font-size: 0.9em;">
+                        <div style="font-weight: bold; margin-bottom: 8px;">Technical Flow:</div>
+                        <ol style="padding-left: 20px; list-style: decimal;">
+                            <li>Client pays with card → Gateway processes</li>
+                            <li>Webhook triggers smart contract escrow</li>
+                            <li>Platform converts to HBAR via liquidity pool</li>
+                            <li>Funds locked in Hedera escrow contract</li>
+                            <li>On completion: Auto-convert & payout</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="card" style="border-color: #805ad5;">
+                    <h3 style="color: #805ad5;">⛓️ Multi-Chain Crypto Support</h3>
+                    
+                    <div style="background: #faf5ff; padding: 12px; border-radius: 8px; margin: 12px 0;">
+                        <div style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 4px;">
+                            <span>Solana (SOL)</span>
+                            <span style="background: #d6bcfa; padding: 2px 8px; border-radius: 12px; font-size: 0.8em;">Q1 2026</span>
+                        </div>
+                        <p style="font-size: 0.85em; color: #4a5568;">High speed, low cost - ideal for micro-transactions</p>
+                    </div>
+
+                    <div style="background: #ebf8ff; padding: 12px; border-radius: 8px; margin: 12px 0;">
+                        <div style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 4px;">
+                            <span>Base (ETH L2)</span>
+                            <span style="background: #bee3f8; padding: 2px 8px; border-radius: 12px; font-size: 0.8em;">Q2 2026</span>
+                        </div>
+                        <p style="font-size: 0.85em; color: #4a5568;">Ethereum ecosystem access with reduced gas fees</p>
+                    </div>
+
+                    <div style="background: #f0fff4; padding: 12px; border-radius: 8px; margin: 12px 0;">
+                        <div style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 4px;">
+                            <span>Internet Computer (ICP)</span>
+                            <span style="background: #c6f6d5; padding: 2px 8px; border-radius: 12px; font-size: 0.8em;">Q3 2026</span>
+                        </div>
+                        <p style="font-size: 0.85em; color: #4a5568;">On-chain computation for advanced contract logic</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Multi-Chain Architecture -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Multi-Chain Technical Architecture</h2>
+                <p class="slide-subtitle">Cross-Chain Payment & Escrow Design</p>
+            </div>
+
+            <div class="highlight-box bg-gradient">
+                <h3>Architectural Approach: Hub-and-Spoke Model</h3>
+                <p>Hedera acts as the settlement layer (hub) with spoke chains for payment ingestion</p>
+            </div>
+
+            <div class="grid-3">
+                <div class="card" style="background: #faf5ff;">
+                    <h3 style="color: #805ad5;">Solana Integration</h3>
+                    <div style="font-size: 0.9em; margin-top: 12px;">
+                        <div style="background: white; padding: 8px; border-radius: 6px; margin: 8px 0;">
+                            <strong>Bridge:</strong> Wormhole Protocol
+                        </div>
+                        <div style="background: white; padding: 8px; border-radius: 6px; margin: 8px 0;">
+                            <strong>Wallet:</strong> Phantom/Solflare
+                        </div>
+                        <div style="background: white; padding: 8px; border-radius: 6px; margin: 8px 0;">
+                            <strong>Escrow:</strong> Solana Program (Rust)
+                        </div>
+                        <p style="font-size: 0.85em; color: #4a5568; margin-top: 12px;">
+                            Lock SOL → Oracle confirms → Mirror on Hedera → Unified dispute system
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card" style="background: #ebf8ff;">
+                    <h3 style="color: #3182ce;">Base Integration</h3>
+                    <div style="font-size: 0.9em; margin-top: 12px;">
+                        <div style="background: white; padding: 8px; border-radius: 6px; margin: 8px 0;">
+                            <strong>Bridge:</strong> Native Base Bridge
+                        </div>
+                        <div style="background: white; padding: 8px; border-radius: 6px; margin: 8px 0;">
+                            <strong>Wallet:</strong> MetaMask/Coinbase
+                        </div>
+                        <div style="background: white; padding: 8px; border-radius: 6px; margin: 8px 0;">
+                            <strong>Escrow:</strong> EVM Smart Contract
+                        </div>
+                        <p style="font-size: 0.85em; color: #4a5568; margin-top: 12px;">
+                            ETH on Base → Lock in contract → Chainlink oracle → Hedera state sync
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card" style="background: #f0fff4;">
+                    <h3 style="color: #38a169;">ICP Integration</h3>
+                    <div style="font-size: 0.9em; margin-top: 12px;">
+                        <div style="background: white; padding: 8px; border-radius: 6px; margin: 8px 0;">
+                            <strong>Bridge:</strong> ckBTC/Chain Fusion
+                        </div>
+                        <div style="background: white; padding: 8px; border-radius: 6px; margin: 8px 0;">
+                            <strong>Wallet:</strong> Internet Identity
+                        </div>
+                        <div style="background: white; padding: 8px; border-radius: 6px; margin: 8px 0;">
+                            <strong>Escrow:</strong> Canister Smart Contract
+                        </div>
+                        <p style="font-size: 0.85em; color: #4a5568; margin-top: 12px;">
+                            ICP locked in canister → HTTP outcalls to Hedera → Cross-chain state
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box bg-yellow" style="margin-top: 20px;">
+                <h3>Oracle & State Synchronization</h3>
+                <p><strong>Primary:</strong> Chainlink CCIP for cross-chain messaging | 
+                <strong>Backup:</strong> LayerZero for redundancy | 
+                <strong>Hedera Mirror Node:</strong> Final source of truth for dispute resolution</p>
+            </div>
+        </div>
+
+        <!-- Slide 6: Mainnet Launch -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Mainnet Launch Strategy</h2>
+                <p class="slide-subtitle">Hedera Production Deployment - Q1 2026</p>
+            </div>
+
+            <div class="highlight-box bg-gradient">
+                <h3>Testnet → Mainnet Migration Path</h3>
+                <p>Phased rollout with security audits and community testing</p>
+            </div>
+
+            <div class="timeline-item bg-green">
+                <h4>
+                    Phase 1: Security Audit
+                    <span class="badge" style="background: #c6f6d5; color: #22543d;">Dec 2025 - Jan 2026</span>
+                </h4>
+                <ul style="font-size: 0.9em;">
+                    <li>Third-party smart contract audit (CertiK/Quantstamp)</li>
+                    <li>Penetration testing on API endpoints and bridges</li>
+                    <li>Economic model stress testing (game theory analysis)</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item bg-blue">
+                <h4>
+                    Phase 2: Beta Launch (Limited Mainnet)
+                    <span class="badge" style="background: #bee3f8; color: #2c5282;">Feb 2026</span>
+                </h4>
+                <ul style="font-size: 0.9em;">
+                    <li>100 selected freelancers & clients (whitelist)</li>
+                    <li>Transaction cap: $10,000 per escrow during beta</li>
+                    <li>Real-time monitoring with circuit breakers</li>
+                    <li>Bug bounty program launch ($50k pool)</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item bg-purple">
+                <h4>
+                    Phase 3: Public Mainnet
+                    <span class="badge" style="background: #d6bcfa; color: #44337a;">March 2026</span>
+                </h4>
+                <ul style="font-size: 0.9em;">
+                    <li>Full public access with HBAR as primary payment</li>
+                    <li>Insurance fund activation (3% platform fee allocation)</li>
+                    <li>Decentralized dispute resolution with staked arbitrators</li>
+                    <li>Multi-sig treasury governance by token holders</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box bg-red" style="margin-top: 20px;">
+                <h3>Critical Success Metrics</h3>
+                <div class="grid-3" style="margin-top: 16px; font-size: 0.9em;">
+                    <div>
+                        <div style="font-weight: bold;">Zero critical bugs</div>
+                        <div style="color: #742a2a;">in first 30 days post-launch</div>
+                    </div>
+                    <div>
+                        <div style="font-weight: bold;">&lt;5 second finality</div>
+                        <div style="color: #742a2a;">for 95% of transactions</div>
+                    </div>
+                    <div>
+                        <div style="font-weight: bold;">99.9% uptime</div>
+                        <div style="color: #742a2a;">across all infrastructure</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Challenges & Solutions -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class="slide-title">Technical Challenges & Solutions</h2>
+                <p class="slide-subtitle">Anticipated Risks and Mitigation Strategies</p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card" style="background: #fff5f5; border-color: #e53e3e;">
+                    <h3 style="color: #c53030;">Challenge: Cross-Chain MEV</h3>
+                    <p style="font-size: 0.9em; margin: 12px 0;">Bridge arbitrage and front-running during cross-chain escrow creation</p>
+                    <div style="background: white; padding: 12px; border-radius: 8px; border: 1px solid #feb2b2;">
+                        <div style="font-weight: bold; color: #38a169; font-size: 0.85em; margin-bottom: 8px;">SOLUTION:</div>
+                        <ul style="font-size: 0.85em;">
+                            <li>Time-weighted average price (TWAP) oracles</li>
+                            <li>6-block confirmation requirement on source chain</li>
+                            <li>Flashbots-style private transaction pools</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card" style="background: #fff5f5; border-color: #e53e3e;">
+                    <h3 style="color: #c53030;">Challenge: State Desynchronization</h3>
+                    <p style="font-size: 0.9em; margin: 12px 0;">Escrow states diverging between Hedera and spoke chains during network partitions</p>
+                    <div style="background: white; padding: 12px; border-radius: 8px; border: 1px solid #feb2b2;">
+                        <div style="font-weight: bold; color: #38a169; font-size: 0.85em; margin-bottom: 8px;">SOLUTION:</div>
+                        <ul style="font-size: 0.85em;">
+                            <li>Hedera as canonical source of truth</li>
+                            <li>Merkle proof verification for state reconciliation</li>
+                            <li>Automatic rollback on spoke chains if conflict detected</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card" style="background: #fff5f5; border-color: #e53e3e;">
+                    <h3 style="color: #c53030;">Challenge: Liquidity Fragmentation</h3>
+                    <p style="font-size: 0.9em; margin: 12px 0;">Splitting liquidity across 4 chains reduces capital efficiency</p>
+                    <div style="background: white; padding: 12px; border-radius: 8px; border: 1px solid #feb2b2;">
+                        <div style="font-weight: bold; color: #38a169; font-size: 0.85em; margin-bottom: 8px;">SOLUTION:</div>
+                        <ul style="font-size: 0.85em;">
+                            <li>Concentrated liquidity on Hedera (80% of TVL)</li>
+                            <li>Just-in-time bridging for spoke chains</li>
+                            <li>Partnership with market makers for cross-chain liquidity</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card" style="background: #fff5f5; border-color: #e53e3e;">
+                    <h3 style="color: #c53030;">Challenge: Gas Fee Volatility</h3>
+                    <p style="font-size: 0.9em; margin: 12px 0;">Unpredictable fees on Base during ETH mainnet congestion</p>
+                    <div style="background: white; padding: 12px; border-radius: 8px; border: 1px solid #feb2b2;">
+                        <div style="font-weight: bold; color: #38a169; font-size: 0.85em; margin-bottom: 8px;">SOLUTION:</div>
+                        <ul style="font-size: 0.85em;">
+                            <li>Fee subsidization pool (funded by platform revenue)</li>
+                            <li>EIP-4844 blob transactions for data availability</li>
+                            <li>Dynamic routing to lowest-fee chain at transaction time</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box bg-blue" style="margin-top: 20px;">
+                <h3>Infrastructure Redundancy</h3>
+                <p><strong>Node Operators:</strong> 5 geographically distributed validators | 
+                <strong>RPC Endpoints:</strong> Multi-provider (Alchemy, QuickNode, Hedera Mirror) | 
+                <strong>Data:</strong> IPFS + Arweave for immutable contract metadata</p>
+            </div>
+        </div>
+
+        <!-- Slide 8: 2026 Roadmap -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2 class
