@@ -13,192 +13,472 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #0a0a0f;
             min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
+            overflow-x: hidden;
+            color: #ffffff;
+        }
+
+        /* Animated background gradient */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #16213e 100%);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 50%, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 50%, rgba(59, 130, 246, 0.15) 0%, transparent 50%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
 
         .presentation-container {
+            position: relative;
+            z-index: 1;
             width: 100%;
-            max-width: 1200px;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .slide-wrapper {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
             overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
         }
 
         .slide {
             display: none;
-            padding: 60px;
-            min-height: 600px;
+            padding: 80px 60px;
+            min-height: 700px;
         }
 
         .slide.active {
             display: block;
-            animation: fadeIn 0.5s;
+            animation: fadeInUp 0.6s ease-out;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0);
+            }
         }
 
-        .slide-header {
-            margin-bottom: 30px;
-            border-bottom: 3px solid #667eea;
-            padding-bottom: 15px;
-        }
-
-        .slide-title {
-            font-size: 2.2em;
-            color: #2d3748;
-            margin-bottom: 8px;
-        }
-
-        .slide-subtitle {
-            font-size: 1.1em;
-            color: #718096;
-        }
-
-        .controls {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 25px 40px;
-            background: #f7fafc;
-            border-top: 2px solid #e2e8f0;
-        }
-
-        .btn {
-            padding: 14px 28px;
-            border: none;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .btn-primary {
-            background: #667eea;
-            color: white;
-        }
-
-        .btn-primary:hover:not(:disabled) {
-            background: #5568d3;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
-        }
-
-        .btn-secondary {
-            background: #e2e8f0;
-            color: #4a5568;
-        }
-
-        .btn-secondary:hover:not(:disabled) {
-            background: #cbd5e0;
-        }
-
-        .btn:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-
-        .slide-counter {
-            color: #718096;
-            font-size: 16px;
-            font-weight: 600;
-        }
-
+        /* Title slide */
         .title-slide {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
-            min-height: 600px;
+            min-height: 700px;
+            position: relative;
+        }
+
+        .title-slide::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.2) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.1); }
         }
 
         .title-slide h1 {
-            font-size: 4em;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-size: 5em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a78bfa 0%, #60a5fa 50%, #34d399 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
             margin-bottom: 20px;
-        }
-
-        .title-slide .author {
-            font-size: 1.5em;
-            color: #4a5568;
-            margin: 20px 0;
-            font-weight: 600;
+            position: relative;
+            z-index: 1;
+            letter-spacing: -2px;
         }
 
         .title-slide .subtitle {
+            font-size: 1.6em;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .title-slide .author {
             font-size: 1.8em;
-            color: #718096;
-            margin-bottom: 10px;
+            font-weight: 600;
+            margin: 30px 0 10px 0;
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(90deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        .title-slide .date {
+        .title-slide .role {
             font-size: 1.2em;
-            color: #a0aec0;
-            margin-top: 30px;
+            color: rgba(255, 255, 255, 0.6);
+            position: relative;
+            z-index: 1;
         }
 
+        .title-slide .website {
+            margin-top: 60px;
+            font-size: 1.3em;
+            color: rgba(255, 255, 255, 0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Section headers */
+        .slide-header {
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .slide-header::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #a78bfa, #60a5fa);
+            border-radius: 2px;
+        }
+
+        .slide-title {
+            font-size: 2.8em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .slide-subtitle {
+            font-size: 1.2em;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Glass cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(124, 58, 237, 0.2);
+        }
+
+        .glass-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-card p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.7;
+        }
+
+        /* Grid layouts */
         .grid-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin: 20px 0;
+            gap: 25px;
+            margin: 30px 0;
         }
 
         .grid-3 {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            margin: 20px 0;
+            gap: 25px;
+            margin: 30px 0;
         }
 
-        .card {
-            padding: 20px;
-            border-radius: 12px;
-            border: 2px solid #e2e8f0;
-            background: #f7fafc;
-        }
-
-        .card h3 {
-            font-size: 1.3em;
-            margin-bottom: 12px;
-        }
-
-        .card p {
-            color: #4a5568;
-            line-height: 1.6;
-        }
-
+        /* Highlight boxes */
         .highlight-box {
-            padding: 24px;
-            border-radius: 12px;
-            margin: 20px 0;
+            padding: 35px;
+            border-radius: 20px;
+            margin: 25px 0;
+            position: relative;
+            overflow: hidden;
         }
 
-        .bg-blue { background: #ebf8ff; border-left: 4px solid #3182ce; }
-        .bg-purple { background: #faf5ff; border-left: 4px solid #805ad5; }
-        .bg-green { background: #f0fff4; border-left: 4px solid #38a169; }
-        .bg-yellow { background: #fffff0; border-left: 4px solid #d69e2e; }
-        .bg-gradient { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .highlight-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(59, 130, 246, 0.1));
+            z-index: 0;
+        }
 
+        .highlight-box > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .highlight-box h3 {
+            font-size: 1.6em;
+            margin-bottom: 15px;
+        }
+
+        .highlight-box.gradient-primary {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(59, 130, 246, 0.2));
+            border: 1px solid rgba(167, 139, 250, 0.3);
+        }
+
+        .highlight-box.gradient-success {
+            background: linear-gradient(135deg, rgba(52, 211, 153, 0.2), rgba(16, 185, 129, 0.2));
+            border: 1px solid rgba(52, 211, 153, 0.3);
+        }
+
+        .highlight-box.gradient-warning {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(245, 158, 11, 0.2));
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+
+        /* Feature icon cards */
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(59, 130, 246, 0.2));
+        }
+
+        /* Metric cards */
+        .metric-card {
+            text-align: center;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(124, 58, 237, 0.3);
+        }
+
+        .metric-number {
+            font-size: 3.5em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .metric-label {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.1em;
+        }
+
+        /* Tech specs */
+        .tech-spec {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            color: #34d399;
+            margin-top: 15px;
+        }
+
+        /* Timeline items */
+        .timeline-item {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-left: 4px solid;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateX(10px);
+        }
+
+        .timeline-item.phase-1 { border-color: #34d399; }
+        .timeline-item.phase-2 { border-color: #60a5fa; }
+        .timeline-item.phase-3 { border-color: #a78bfa; }
+
+        .timeline-item h4 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .badge {
+            font-size: 0.7em;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Lists */
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            padding: 10px 0;
+            padding-left: 35px;
+            position: relative;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        ul li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #60a5fa;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        /* Navigation controls */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 60px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            color: white;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* Chain badges */
+        .chain-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            font-weight: 600;
+            margin: 5px;
+        }
+
+        /* Floating elements animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .float-element {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Responsive */
         @media (max-width: 768px) {
             .slide {
-                padding: 30px;
+                padding: 40px 30px;
             }
             .grid-2, .grid-3 {
                 grid-template-columns: 1fr;
@@ -206,349 +486,375 @@
             .title-slide h1 {
                 font-size: 2.5em;
             }
+            .controls {
+                padding: 20px 30px;
+            }
         }
     </style>
 </head>
 <body>
+    <div class="bg-animation"></div>
+    
     <div class="presentation-container">
-        <!-- Slide 1: Title -->
-        <div class="slide active">
-            <div class="title-slide">
-                <h1>FreeLanceDAO</h1>
-                <p class="subtitle">2026 Technical Roadmap & Product Vision</p>
-                <p class="author">Engr. Mikailu Samuel Nadro</p>
-                <p style="font-size: 1.3em; color: #718096;">Chief Technology Officer</p>
-                <p class="date">freelancedao.xyz</p>
-            </div>
-        </div>
-
-        <!-- Slide 2: Current State -->
-        <div class="slide">
-            <div class="slide-header">
-                <h2 class="slide-title">Current State: Testnet Achievement</h2>
-                <p class="slide-subtitle">Q4 2025 Milestone Completed</p>
-            </div>
-
-            <div class="highlight-box bg-green">
-                <h3 style="font-size: 1.6em; margin-bottom: 10px;">🚀 Testnet Live on Hedera</h3>
-                <p style="font-size: 1.1em;">FreeLanceDAO.xyz is fully operational on Hedera testnet with core infrastructure validated</p>
-            </div>
-
-            <div class="grid-2">
-                <div class="card">
-                    <h3>🔒 Smart Escrow System</h3>
-                    <p>Trustless payment holding using Hedera Smart Contract Service (HSCS) with milestone-based releases</p>
-                </div>
-                
-                <div class="card">
-                    <h3>👥 DAO Governance</h3>
-                    <p>On-chain proposal system and voting mechanism via Hedera Consensus Service (HCS)</p>
-                </div>
-                
-                <div class="card">
-                    <h3>💰 HBAR Staking</h3>
-                    <p>Native staking rewards for platform participants using Hedera Token Service (HTS)</p>
-                </div>
-                
-                <div class="card">
-                    <h3>⚖️ Dispute Resolution</h3>
-                    <p>Multi-signature arbitration with time-locked resolution mechanisms</p>
+        <div class="slide-wrapper">
+            <!-- Slide 1: Title -->
+            <div class="slide active">
+                <div class="title-slide">
+                    <h1 class="float-element">FreeLanceDAO</h1>
+                    <p class="subtitle">2026 Technical Roadmap & Product Vision</p>
+                    <p class="author">Engr. Mikailu Samuel Nadro</p>
+                    <p class="role">Chief Technology Officer</p>
+                    <p class="website">freelancedao.xyz</p>
                 </div>
             </div>
-        </div>
 
-        <!-- Slide 3: Technical Architecture -->
-        <div class="slide">
-            <div class="slide-header">
-                <h2 class="slide-title">Technical Architecture: Hedera</h2>
-                <p class="slide-subtitle">Current Blockchain Infrastructure</p>
-            </div>
+            <!-- Slide 2: Current State -->
+            <div class="slide">
+                <div class="slide-header">
+                    <h2 class="slide-title">Current State: Testnet Achievement</h2>
+                    <p class="slide-subtitle">Q4 2025 Milestone Completed</p>
+                </div>
 
-            <div class="highlight-box bg-gradient">
-                <h3 style="font-size: 1.5em; margin-bottom: 15px;">Why Hedera Hashgraph?</h3>
-                <div class="grid-3" style="margin-top: 20px;">
-                    <div style="background: rgba(255,255,255,0.95); padding: 20px; border-radius: 10px; color: #2d3748;">
-                        <div style="font-weight: bold; color: #805ad5; margin-bottom: 8px; font-size: 1.1em;">Low Fees</div>
-                        <div>$0.0001 per transaction</div>
+                <div class="highlight-box gradient-success">
+                    <h3>🚀 Testnet Live on Hedera</h3>
+                    <p style="font-size: 1.1em; color: rgba(255,255,255,0.9);">FreeLanceDAO.xyz is fully operational on Hedera testnet with core infrastructure validated</p>
+                </div>
+
+                <div class="grid-2">
+                    <div class="glass-card">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Smart Escrow System</h3>
+                        <p>Trustless payment holding using Hedera Smart Contract Service (HSCS) with milestone-based releases</p>
                     </div>
-                    <div style="background: rgba(255,255,255,0.95); padding: 20px; border-radius: 10px; color: #2d3748;">
-                        <div style="font-weight: bold; color: #3182ce; margin-bottom: 8px; font-size: 1.1em;">High Throughput</div>
-                        <div>10,000+ TPS with 3-5s finality</div>
+                    
+                    <div class="glass-card">
+                        <div class="feature-icon">👥</div>
+                        <h3>DAO Governance</h3>
+                        <p>On-chain proposal system and voting mechanism via Hedera Consensus Service (HCS)</p>
                     </div>
-                    <div style="background: rgba(255,255,255,0.95); padding: 20px; border-radius: 10px; color: #2d3748;">
-                        <div style="font-weight: bold; color: #38a169; margin-bottom: 8px; font-size: 1.1em;">Carbon Negative</div>
-                        <div>Energy efficient consensus</div>
+                    
+                    <div class="glass-card">
+                        <div class="feature-icon">💰</div>
+                        <h3>HBAR Staking</h3>
+                        <p>Native staking rewards for platform participants using Hedera Token Service (HTS)</p>
+                    </div>
+                    
+                    <div class="glass-card">
+                        <div class="feature-icon">⚖️</div>
+                        <h3>Dispute Resolution</h3>
+                        <p>Multi-signature arbitration with time-locked resolution mechanisms</p>
                     </div>
                 </div>
             </div>
 
-            <div class="highlight-box bg-purple" style="margin-top: 20px;">
-                <h3>Smart Contract Layer (HSCS)</h3>
-                <p>EVM-compatible contracts handling escrow logic, milestone validation, and automated fund releases</p>
-            </div>
+            <!-- Slide 3: Technical Architecture -->
+            <div class="slide">
+                <div class="slide-header">
+                    <h2 class="slide-title">Technical Architecture</h2>
+                    <p class="slide-subtitle">Hedera Hashgraph Infrastructure</p>
+                </div>
 
-            <div class="highlight-box bg-blue">
-                <h3>Token Service (HTS)</h3>
-                <p>Native HBAR integration for payments, gas fees, and staking rewards distribution</p>
-            </div>
-
-            <div class="highlight-box bg-green">
-                <h3>Consensus Service (HCS)</h3>
-                <p>Immutable audit trail for proposals, votes, and dispute resolutions</p>
-            </div>
-        </div>
-
-        <!-- Slide 4: Payment Expansion -->
-        <div class="slide">
-            <div class="slide-header">
-                <h2 class="slide-title">2026 Payment Infrastructure</h2>
-                <p class="slide-subtitle">Multi-Chain & Fiat Integration Strategy</p>
-            </div>
-
-            <div class="highlight-box bg-yellow">
-                <h3 style="font-size: 1.4em;">Two-Pronged Approach</h3>
-                <p style="font-size: 1.1em;">Expanding payment rails to increase accessibility and reduce friction</p>
-            </div>
-
-            <div class="grid-2">
-                <div class="card" style="border-color: #3182ce; border-width: 3px;">
-                    <h3 style="color: #3182ce; font-size: 1.4em;">💳 Fiat Payments</h3>
-                    <p style="margin: 15px 0;"><strong>Card Payments</strong> via Stripe/Paystack</p>
-                    <div style="background: #ebf8ff; padding: 15px; border-radius: 8px; margin-top: 15px;">
-                        <div style="font-weight: bold; margin-bottom: 10px;">Technical Flow:</div>
-                        <div style="font-size: 0.95em; line-height: 1.8;">
-                            1. Client pays with card<br>
-                            2. Webhook triggers escrow<br>
-                            3. Convert to HBAR<br>
-                            4. Lock in Hedera contract<br>
-                            5. Auto-payout on completion
+                <div class="highlight-box gradient-primary">
+                    <h3>Why Hedera Hashgraph?</h3>
+                    <div class="grid-3" style="margin-top: 25px;">
+                        <div class="metric-card">
+                            <div class="metric-number">$0.0001</div>
+                            <div class="metric-label">Per Transaction</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-number">10,000+</div>
+                            <div class="metric-label">TPS Throughput</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-number">3-5s</div>
+                            <div class="metric-label">Finality Time</div>
                         </div>
                     </div>
                 </div>
 
-                <div class="card" style="border-color: #805ad5; border-width: 3px;">
-                    <h3 style="color: #805ad5; font-size: 1.4em;">⛓️ Multi-Chain Crypto</h3>
-                    
-                    <div style="background: #faf5ff; padding: 15px; border-radius: 8px; margin: 12px 0;">
-                        <div style="font-weight: bold; margin-bottom: 5px;">Solana (SOL) - Q1 2026</div>
-                        <p style="font-size: 0.9em;">High speed, low cost transactions</p>
+                <div class="grid-3" style="margin-top: 30px;">
+                    <div class="glass-card">
+                        <h3>HSCS</h3>
+                        <p>Smart Contract Service</p>
+                        <div class="tech-spec">EVM-compatible contracts for escrow logic</div>
                     </div>
 
-                    <div style="background: #ebf8ff; padding: 15px; border-radius: 8px; margin: 12px 0;">
-                        <div style="font-weight: bold; margin-bottom: 5px;">Base (ETH L2) - Q2 2026</div>
-                        <p style="font-size: 0.9em;">Ethereum access, reduced fees</p>
+                    <div class="glass-card">
+                        <h3>HTS</h3>
+                        <p>Token Service</p>
+                        <div class="tech-spec">Native HBAR integration & staking</div>
                     </div>
 
-                    <div style="background: #f0fff4; padding: 15px; border-radius: 8px; margin: 12px 0;">
-                        <div style="font-weight: bold; margin-bottom: 5px;">Internet Computer - Q3 2026</div>
-                        <p style="font-size: 0.9em;">On-chain computation</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Slide 5: Multi-Chain Architecture -->
-        <div class="slide">
-            <div class="slide-header">
-                <h2 class="slide-title">Multi-Chain Architecture</h2>
-                <p class="slide-subtitle">Cross-Chain Payment Design</p>
-            </div>
-
-            <div class="highlight-box bg-gradient">
-                <h3 style="font-size: 1.5em;">Hub-and-Spoke Model</h3>
-                <p style="font-size: 1.1em;">Hedera acts as settlement layer with spoke chains for payment ingestion</p>
-            </div>
-
-            <div class="grid-3">
-                <div class="card" style="background: #faf5ff;">
-                    <h3 style="color: #805ad5;">Solana</h3>
-                    <div style="margin-top: 15px; font-size: 0.95em;">
-                        <p><strong>Bridge:</strong> Wormhole</p>
-                        <p style="margin: 8px 0;"><strong>Wallet:</strong> Phantom</p>
-                        <p><strong>Escrow:</strong> Rust Program</p>
-                    </div>
-                </div>
-
-                <div class="card" style="background: #ebf8ff;">
-                    <h3 style="color: #3182ce;">Base</h3>
-                    <div style="margin-top: 15px; font-size: 0.95em;">
-                        <p><strong>Bridge:</strong> Native Base</p>
-                        <p style="margin: 8px 0;"><strong>Wallet:</strong> MetaMask</p>
-                        <p><strong>Escrow:</strong> EVM Contract</p>
-                    </div>
-                </div>
-
-                <div class="card" style="background: #f0fff4;">
-                    <h3 style="color: #38a169;">ICP</h3>
-                    <div style="margin-top: 15px; font-size: 0.95em;">
-                        <p><strong>Bridge:</strong> Chain Fusion</p>
-                        <p style="margin: 8px 0;"><strong>Wallet:</strong> Internet ID</p>
-                        <p><strong>Escrow:</strong> Canister</p>
+                    <div class="glass-card">
+                        <h3>HCS</h3>
+                        <p>Consensus Service</p>
+                        <div class="tech-spec">Immutable audit trail system</div>
                     </div>
                 </div>
             </div>
 
-            <div class="highlight-box bg-yellow" style="margin-top: 25px;">
-                <h3>Oracle & Synchronization</h3>
-                <p><strong>Primary:</strong> Chainlink CCIP | <strong>Backup:</strong> LayerZero | <strong>Truth:</strong> Hedera Mirror Node</p>
-            </div>
-        </div>
-
-        <!-- Slide 6: Mainnet Launch -->
-        <div class="slide">
-            <div class="slide-header">
-                <h2 class="slide-title">Mainnet Launch Strategy</h2>
-                <p class="slide-subtitle">Q1 2026 Production Deployment</p>
-            </div>
-
-            <div class="highlight-box bg-gradient">
-                <h3 style="font-size: 1.5em;">Phased Rollout</h3>
-                <p style="font-size: 1.1em;">Security audits and community testing</p>
-            </div>
-
-            <div class="highlight-box bg-green">
-                <h3>Phase 1: Security Audit (Dec 2025 - Jan 2026)</h3>
-                <ul style="margin-top: 10px; font-size: 1.05em;">
-                    <li>Third-party audit (CertiK/Quantstamp)</li>
-                    <li>Penetration testing</li>
-                    <li>Economic stress testing</li>
-                </ul>
-            </div>
-
-            <div class="highlight-box bg-blue">
-                <h3>Phase 2: Beta Launch (Feb 2026)</h3>
-                <ul style="margin-top: 10px; font-size: 1.05em;">
-                    <li>100 whitelisted users</li>
-                    <li>$10k transaction cap</li>
-                    <li>$50k bug bounty program</li>
-                </ul>
-            </div>
-
-            <div class="highlight-box bg-purple">
-                <h3>Phase 3: Public Mainnet (March 2026)</h3>
-                <ul style="margin-top: 10px; font-size: 1.05em;">
-                    <li>Full public access</li>
-                    <li>Insurance fund activation</li>
-                    <li>Decentralized dispute resolution</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Slide 7: 2026 Roadmap -->
-        <div class="slide">
-            <div class="slide-header">
-                <h2 class="slide-title">2026 Development Roadmap</h2>
-                <p class="slide-subtitle">Quarter-by-Quarter Execution</p>
-            </div>
-
-            <div class="grid-2">
-                <div class="highlight-box bg-blue">
-                    <h3 style="font-size: 1.4em;">Q1 2026</h3>
-                    <ul style="margin-top: 15px; font-size: 1.05em;">
-                        <li>Mainnet launch on Hedera</li>
-                        <li>Fiat integration (Stripe/Paystack)</li>
-                        <li>Solana support</li>
-                        <li>Mobile app beta</li>
-                    </ul>
+            <!-- Slide 4: Payment Expansion -->
+            <div class="slide">
+                <div class="slide-header">
+                    <h2 class="slide-title">2026 Payment Infrastructure</h2>
+                    <p class="slide-subtitle">Multi-Chain & Fiat Integration</p>
                 </div>
 
-                <div class="highlight-box bg-purple">
-                    <h3 style="font-size: 1.4em;">Q2 2026</h3>
-                    <ul style="margin-top: 15px; font-size: 1.05em;">
-                        <li>Base integration</li>
-                        <li>Advanced staking</li>
-                        <li>Reputation NFTs</li>
-                        <li>Developer API v2</li>
-                    </ul>
+                <div class="highlight-box gradient-warning">
+                    <h3>Dual Payment Strategy</h3>
+                    <p style="font-size: 1.1em; color: rgba(255,255,255,0.9);">Expanding payment rails to increase accessibility and reduce friction for global freelancers</p>
                 </div>
 
-                <div class="highlight-box bg-green">
-                    <h3 style="font-size: 1.4em;">Q3 2026</h3>
-                    <ul style="margin-top: 15px; font-size: 1.05em;">
-                        <li>ICP integration</li>
-                        <li>AI matching system</li>
-                        <li>Automated arbitration</li>
-                        <li>Multi-chain dashboard</li>
-                    </ul>
-                </div>
-
-                <div class="highlight-box bg-yellow">
-                    <h3 style="font-size: 1.4em;">Q4 2026</h3>
-                    <ul style="margin-top: 15px; font-size: 1.05em;">
-                        <li>DAO token launch</li>
-                        <li>Treasury management</li>
-                        <li>Global expansion (20+ countries)</li>
-                        <li>Enterprise white-label</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <!-- Slide 8: Success Metrics -->
-        <div class="slide">
-            <div class="slide-header">
-                <h2 class="slide-title">2026 Success Metrics</h2>
-                <p class="slide-subtitle">Key Performance Indicators</p>
-            </div>
-
-            <div class="grid-3">
-                <div style="background: #ebf8ff; padding: 30px; border-radius: 12px; text-align: center;">
-                    <div style="font-size: 3em; font-weight: bold; color: #3182ce;">$10M</div>
-                    <div style="margin-top: 10px; font-size: 1.1em; color: #2c5282;">Total Value Locked</div>
-                </div>
-
-                <div style="background: #faf5ff; padding: 30px; border-radius: 12px; text-align: center;">
-                    <div style="font-size: 3em; font-weight: bold; color: #805ad5;">10,000+</div>
-                    <div style="margin-top: 10px; font-size: 1.1em; color: #44337a;">Active Users</div>
-                </div>
-
-                <div style="background: #f0fff4; padding: 30px; border-radius: 12px; text-align: center;">
-                    <div style="font-size: 3em; font-weight: bold; color: #38a169;">$50M</div>
-                    <div style="margin-top: 10px; font-size: 1.1em; color: #22543d;">Transaction Volume</div>
-                </div>
-            </div>
-
-            <div class="highlight-box bg-gradient" style="margin-top: 30px;">
-                <h3 style="font-size: 1.5em; margin-bottom: 15px;">Technical Targets</h3>
                 <div class="grid-2">
-                    <div>
-                        <p style="font-size: 1.2em; margin: 10px 0;"><strong>99.9%</strong> Uptime</p>
-                        <p style="font-size: 1.2em; margin: 10px 0;"><strong>&lt;5 sec</strong> Transaction Finality</p>
+                    <div class="glass-card">
+                        <div class="feature-icon">💳</div>
+                        <h3>Fiat Integration</h3>
+                        <p style="margin: 15px 0;">Stripe & Paystack for card payments</p>
+                        <ul style="font-size: 0.95em;">
+                            <li>Card payment gateway APIs</li>
+                            <li>Webhook-triggered escrow</li>
+                            <li>Auto-convert to HBAR</li>
+                            <li>Seamless fiat on/off ramp</li>
+                        </ul>
                     </div>
-                    <div>
-                        <p style="font-size: 1.2em; margin: 10px 0;"><strong>Zero</strong> Critical Bugs</p>
-                        <p style="font-size: 1.2em; margin: 10px 0;"><strong>4 chains</strong> Supported</p>
+
+                    <div class="glass-card">
+                        <div class="feature-icon">⛓️</div>
+                        <h3>Multi-Chain Crypto</h3>
+                        <div style="margin-top: 20px;">
+                            <div class="chain-badge" style="background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(167, 139, 250, 0.2));">
+                                <span>Solana</span>
+                                <span style="opacity: 0.6;">Q1 2026</span>
+                            </div>
+                            <div class="chain-badge" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(96, 165, 250, 0.2));">
+                                <span>Base (L2)</span>
+                                <span style="opacity: 0.6;">Q2 2026</span>
+                            </div>
+                            <div class="chain-badge" style="background: linear-gradient(135deg, rgba(52, 211, 153, 0.2), rgba(16, 185, 129, 0.2));">
+                                <span>ICP</span>
+                                <span style="opacity: 0.6;">Q3 2026</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <!-- Slide 9: Thank You -->
-        <div class="slide">
-            <div class="title-slide">
-                <h1 style="font-size: 3.5em;">Thank You</h1>
-                <p style="font-size: 1.8em; color: #4a5568; margin: 30px 0;">Questions & Discussion</p>
-                <div style="margin-top: 50px; font-size: 1.2em; color: #718096;">
-                    <p><strong>Engr. Mikailu Samuel Nadro</strong></p>
-                    <p style="margin-top: 10px;">Chief Technology Officer</p>
-                    <p style="margin-top: 20px;">freelancedao.xyz</p>
+            <!-- Slide 5: Cross-Chain Architecture -->
+            <div class="slide">
+                <div class="slide-header">
+                    <h2 class="slide-title">Cross-Chain Architecture</h2>
+                    <p class="slide-subtitle">Hub-and-Spoke Design Pattern</p>
+                </div>
+
+                <div class="highlight-box gradient-primary">
+                    <h3>🌐 Hedera as Settlement Layer</h3>
+                    <p style="font-size: 1.1em; color: rgba(255,255,255,0.9);">Hub-and-spoke model with Hedera as the canonical source of truth</p>
+                </div>
+
+                <div class="grid-3">
+                    <div class="glass-card">
+                        <h3>Solana Integration</h3>
+                        <p style="margin: 15px 0;"><strong>Bridge:</strong> Wormhole Protocol</p>
+                        <p style="margin: 10px 0;"><strong>Wallet:</strong> Phantom/Solflare</p>
+                        <p style="margin: 10px 0;"><strong>Escrow:</strong> Rust Program</p>
+                        <div class="tech-spec" style="margin-top: 20px;">Lock SOL → Oracle confirms → Mirror on Hedera</div>
+                    </div>
+
+                    <div class="glass-card">
+                        <h3>Base Integration</h3>
+                        <p style="margin: 15px 0;"><strong>Bridge:</strong> Native Base Bridge</p>
+                        <p style="margin: 10px 0;"><strong>Wallet:</strong> MetaMask/Coinbase</p>
+                        <p style="margin: 10px 0;"><strong>Escrow:</strong> EVM Contract</p>
+                        <div class="tech-spec" style="margin-top: 20px;">ETH on Base → Chainlink oracle → Hedera sync</div>
+                    </div>
+
+                    <div class="glass-card">
+                        <h3>ICP Integration</h3>
+                        <p style="margin: 15px 0;"><strong>Bridge:</strong> Chain Fusion</p>
+                        <p style="margin: 10px 0;"><strong>Wallet:</strong> Internet Identity</p>
+                        <p style="margin: 10px 0;"><strong>Escrow:</strong> Canister</p>
+                        <div class="tech-spec" style="margin-top: 20px;">ICP canister → HTTP outcalls → Hedera state</div>
+                    </div>
+                </div>
+
+                <div class="highlight-box gradient-success" style="margin-top: 30px;">
+                    <h3>Oracle & State Sync</h3>
+                    <p><strong>Primary:</strong> Chainlink CCIP | <strong>Backup:</strong> LayerZero | <strong>Source of Truth:</strong> Hedera Mirror Node</p>
                 </div>
             </div>
-        </div>
 
-        <!-- Navigation Controls -->
-        <div class="controls">
-            <button class="btn btn-secondary" id="prevBtn" onclick="changeSlide(-1)">
-                ← Previous
-            </button>
-            
-            <span class="slide-counter">
-                <span id="currentSlide">1</span> / <span id="totalSlides">9</span>
-            </span>
-            
-            <button class="btn btn-primary" id="nextBtn" onclick="changeSlide(1)">
-                Next →
-            </button>
+            <!-- Slide 6: Mainnet Launch -->
+            <div class="slide">
+                <div class="slide-header">
+                    <h2 class="slide-title">Mainnet Launch Strategy</h2>
+                    <p class="slide-subtitle">Phased Rollout - Q1 2026</p>
+                </div>
+
+                <div class="timeline-item phase-1">
+                    <h4>
+                        Phase 1: Security Audit
+                        <span class="badge">Dec 2025 - Jan 2026</span>
+                    </h4>
+                    <ul>
+                        <li>Third-party smart contract audit (CertiK/Quantstamp)</li>
+                        <li>Penetration testing on API endpoints and bridges</li>
+                        <li>Economic model stress testing & game theory analysis</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item phase-2">
+                    <h4>
+                        Phase 2: Beta Launch
+                        <span class="badge">February 2026</span>
+                    </h4>
+                    <ul>
+                        <li>100 whitelisted freelancers & clients</li>
+                        <li>$10,000 transaction cap during beta period</li>
+                        <li>Real-time monitoring with circuit breakers</li>
+                        <li>$50k bug bounty program launch</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item phase-3">
+                    <h4>
+                        Phase 3: Public Mainnet
+                        <span class="badge">March 2026</span>
+                    </h4>
+                    <ul>
+                        <li>Full public access with HBAR as primary payment</li>
+                        <li>Insurance fund activation (3% platform fee allocation)</li>
+                        <li>Decentralized dispute resolution system</li>
+                        <li>Multi-sig treasury governed by token holders</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 7: Quarterly Roadmap -->
+            <div class="slide">
+                <div class="slide-header">
+                    <h2 class="slide-title">2026 Development Roadmap</h2>
+                    <p class="slide-subtitle">Quarter-by-Quarter Execution Plan</p>
+                </div>
+
+                <div class="grid-2">
+                    <div class="glass-card" style="border-left: 4px solid #60a5fa;">
+                        <h3 style="background: linear-gradient(135deg, #60a5fa, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Q1 2026</h3>
+                        <ul style="margin-top: 20px;">
+                            <li>Hedera mainnet launch</li>
+                            <li>Fiat integration (Stripe/Paystack)</li>
+                            <li>Solana payment support</li>
+                            <li>Mobile app beta (iOS/Android)</li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-card" style="border-left: 4px solid #a78bfa;">
+                        <h3 style="background: linear-gradient(135deg, #a78bfa, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Q2 2026</h3>
+                        <ul style="margin-top: 20px;">
+                            <li>Base integration (Ethereum L2)</li>
+                            <li>Advanced staking mechanisms</li>
+                            <li>Reputation NFT system</li>
+                            <li>Developer API v2 launch</li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-card" style="border-left: 4px solid #34d399;">
+                        <h3 style="background: linear-gradient(135deg, #34d399, #10b981); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Q3 2026</h3>
+                        <ul style="margin-top: 20px;">
+                            <li>ICP integration</li>
+                            <li>AI-powered freelancer matching</li>
+                            <li>Automated dispute AI assistant</li>
+                            <li>Multi-chain portfolio dashboard</li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-card" style="border-left: 4px solid #fbbf24;">
+                        <h3 style="background: linear-gradient(135deg, #fbbf24, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Q4 2026</h3>
+                        <ul style="margin-top: 20px;">
+                            <li>DAO governance token launch</li>
+                            <li>Community treasury management</li>
+                            <li>Global expansion (20+ countries)</li>
+                            <li>Enterprise white-label solution</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 8: Success Metrics -->
+            <div class="slide">
+                <div class="slide-header">
+                    <h2 class="slide-title">2026 Success Metrics</h2>
+                    <p class="slide-subtitle">Key Performance Indicators</p>
+                </div>
+
+                <div class="grid-3">
+                    <div class="metric-card">
+                        <div class="metric-number">$10M</div>
+                        <div class="metric-label">Total Value Locked</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-number">10,000+</div>
+                        <div class="metric-label">Active Users</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-number">$50M</div>
+                        <div class="metric-label">Transaction Volume</div>
+                    </div>
+                </div>
+
+                <div class="highlight-box gradient-primary" style="margin-top: 40px;">
+                    <h3>Technical Excellence Targets</h3>
+                    <div class="grid-2" style="margin-top: 25px;">
+                        <div class="glass-card">
+                            <div class="metric-number" style="font-size: 2.5em;">99.9%</div>
+                            <div class="metric-label">Platform Uptime</div>
+                        </div>
+                        <div class="glass-card">
+                            <div class="metric-number" style="font-size: 2.5em;">&lt;5s</div>
+                            <div class="metric-label">Transaction Finality</div>
+                        </div>
+                        <div class="glass-card">
+                            <div class="metric-number" style="font-size: 2.5em;">Zero</div>
+                            <div class="metric-label">Critical Bugs</div>
+                        </div>
+                        <div class="glass-card">
+                            <div class="metric-number" style="font-size: 2.5em;">4</div>
+                            <div class="metric-label">Blockchains Supported</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 9: Thank You -->
+            <div class="slide">
+                <div class="title-slide">
+                    <h1 class="float-element" style="font-size: 4em;">Thank You</h1>
+                    <p class="subtitle" style="font-size: 2em;">Questions & Discussion</p>
+                    <div style="margin-top: 60px;">
+                        <p class="author" style="font-size: 2em;">Engr. Mikailu Samuel Nadro</p>
+                        <p class="role" style="font-size: 1.4em;">Chief Technology Officer</p>
+                        <p class="website" style="font-size: 1.5em; margin-top: 40px;">freelancedao.xyz</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Controls -->
+            <div class="controls">
+                <button class="btn btn-secondary" id="prevBtn" onclick="changeSlide(-1)">
+                    <span style="font-size: 1.3em;">←</span>
+                    <span>Previous</span>
+                </button>
+                
+                <span class="slide-counter">
+                    <span id="currentSlide">1</span> / <span id="totalSlides">9</span>
+                </span>
+                
+                <button class="btn btn-primary" id="nextBtn" onclick="changeSlide(1)">
+                    <span>Next</span>
+                    <span style="font-size: 1.3em;">→</span>
+                </button>
+            </div>
         </div>
     </div>
 
@@ -595,4 +901,4 @@
         showSlide(0);
     </script>
 </body>
-</html>
+</html
